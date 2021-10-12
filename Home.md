@@ -1,1 +1,50 @@
-Welcome to the SIC4340-NFC-Sensor-Patch wiki!
+# SIC4340 Development Board
+
+Silicon craft's official product [page](https://www.sic.co.th/product/sic4340/#).
+
+![Development Board](https://user-images.githubusercontent.com/26399255/137038939-940220b3-7695-4590-8b42-fa9a89dfe89b.png)
+
+## PCB Antenna properties
+
+The PCB Antenna on the development board is Rectangular Spiral Antenna with the following properties.
+
+| Name        | Value       |
+| ----------- | ----------- |
+| Coil Width  | 43.00 mm    |
+| Coil Length | 27.85 mm    |
+| No. of Turns| 5           |
+| Trace Width | 0.381 mm    |
+| Clearance   | 0.254 mm    |
+| Inductance  | 1.98 uH     |
+| Resistance  | 1.1 Ω       |
+
+### Performance
+
+The range performance of the devolopment board tested with a smartphone (Asus Zenfone 5Z). The results might vary for different devices.
+
+***dx, dy and dz*** are displacements in the x-axis(width), y-axis(length), z-axis(height) from the center of the coil to the center of NFC antenna inside the smartphone.
+
+***RL*** is the load resistance connected acros **Vdd** and **Gnd**.
+
+***VL and IL*** are voltage across and current through the load resistor.
+
+***PL*** is the power deliverd to the load resitor.
+
+
+|dx in mm|dy in mm|dz in mm|RL in KΩ|VL in volts|PL in mW|IL in mA|
+|--------|--------|--------|--------|-----------|--------|--------|
+|0	 |0	  |0	   |0.55    |	4.69	|39.99   | 8.52   |
+|						                  |
+|10	 |0	  |0       |0.924   |	3.19	|11.01   | 3.45   |
+|20	 |0	  |0	   |1.111   |	2.96	|7.88    | 2.66   |
+|30	 |0	  |0	   |1.328   |	2.84	|6.07    | 2.13   |
+|                                                                 |						
+|0	 |10	  |0	   |0.591   |	4.62	|36.11   | 7.81   |
+|0	 |20	  |0	   |0.785   |	3.49	|15.51   | 4.44   |
+|0	 |26	  |0	   |1.478   |	2.79	|5.26    | 1.88   |
+|						                  |
+|0	 |0	  |10	   |0.977   |	3.23	|10.67	 |3.30    |
+|0	 |0	  |17	   |1.317   |   3.03	|6.97	 |2.30    |
+|0	 |0	  |27	   |3.2	    |   2.5	|1.95	 |0.78    |
+
+  
