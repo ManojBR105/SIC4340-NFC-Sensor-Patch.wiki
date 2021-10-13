@@ -60,14 +60,58 @@ The SIC4340 chip has 3 analog sensors connected to ADC and current biasing DAC. 
 
 ![Register Map](https://user-images.githubusercontent.com/26399255/137048002-03f1c211-12de-46b0-bed3-40495c889466.png)
 
-The SIC4340 has various registers for configuring parameters of ADC and current DAC. The important registers and their functions are listed below.
+The SIC4340 has various registers for configuring parameters of ADC and current DAC. The important registers that are configurable through the app and their functions are listed below.
 
-### ADC Divider(D) : 
+### ADC Divider(D) 
 
 ADC divider is an 8-bit number represented by the letter D in the formula to compute ADC frequency. The range of ADC Divider is 0-255.
 
-### ADC Prescaler(P): 
+### ADC Prescaler(P) 
 
 ADC Prescaler is a 3-bit number represented by the letter P in the formula to compute ADC frequency. The range of ADC Prescaler is 0-7.
 
 The formula to compute ADC Frequency is ***f<sub>adc</sub> = f<sub>c</sub> / [2<sup>P</sup>(D+128)]***. The *f<sub>c</sub>* is typically 13.56Mhz.
+
+### ADC Sampling Delay(T<sub>s</sub>)
+
+ADC Sampling Delay is an 8-bit number that specifies the amount of delay in sampling between each conversion. The range of ADC sampling delay is 0-255. 
+
+The formula to compute ***ADC Sampling Delay = (T<sub>s</sub> * 2<sup>P</sup>) / f<sub>c</sub>***.
+
+### ADC Average(ADC_AVG)
+
+The ADC Average is a 3-bit number that determines the number of samples that ADC averages to compute the final result. The no. of samples is given by ***2<sup>ADC_AVG</sup>***.
+
+### ADC Effective Bit(ADC_NBit)
+
+This is the 3-bit number that specifies the Over Sampling Ratio(OSR) and effective bits of the ADC. Its value range is as shown below.
+
+|  ADC_NBIT  |  OSR = 2<sup>5 + ADC_NBIT</sup> | Effective Bits |
+|------------|---------------------------------|----------------|
+| 0 | 32 | 5 |
+| 1 | 64 | 7 |
+| 2 | 128 | 8 |
+| 3 | 256 | 9 |
+| 4 | 512 | 10 |
+| 5 | 1024 | 10 |
+| 6 | 2048 | 10 |
+| 7 | 4096 | 10 |
+
+### ADC Conversion Period(ADC_Conv)
+
+This is a 3-bit number that specifies the period between two consecutive conversions in auto conversion mode. Its value range is as shown in the following table.
+
+|  ADC_Conv  |  Conversion Period | 
+|------------|---------------------------------|
+| 0 | 50 ms | 
+| 1 | 100 ms | 
+| 2 | 200 ms | 
+| 3 | 500 ms |
+| 4 | 1 s | 
+| 5 | 2 s | 
+| 6 | 5 s | 
+| 7 | 10 s |
+
+### ISEN Value
+
+It is an 8-bit number that along with ISEN Step determines the current value used for biasing. The magnitude of the current is given by ***Current = ISEN value * ISEN Step***. ISEN Step is either 1uA or 8uA depending on the ISEN_STEP bit. In our app, the ISEN Step is set to 8uA, which amounts to biasing current range of 0-512uA.
