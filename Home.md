@@ -58,8 +58,16 @@ The SIC4340 chip has 3 analog sensors connected to ADC and current biasing DAC. 
 
 ## Register Map
 
-![Register Map]((https://user-images.githubusercontent.com/26399255/137048002-03f1c211-12de-46b0-bed3-40495c889466.png)
+![Register Map](https://user-images.githubusercontent.com/26399255/137048002-03f1c211-12de-46b0-bed3-40495c889466.png)
 
 The SIC4340 has various registers for configuring parameters of ADC and current DAC. The important registers and their functions are listed below.
 
+### ADC Divider(D) : 
 
+ADC divider is an 8-bit number represented by the letter D in the formula to compute ADC frequency. The range of ADC Divider is 0-255.
+
+### ADC Prescaler(P): 
+
+ADC Prescaler is a 3-bit number represented by the letter P in the formula to compute ADC frequency. The range of ADC Prescaler is 0-7.
+
+The formula to compute ADC Frequency is ***f<sub>adc</sub> = f<sub>c</sub> / [2<sup>P</sup>(D+128)]***. The *f<sub>c</sub>* is typically 13.56Mhz.
