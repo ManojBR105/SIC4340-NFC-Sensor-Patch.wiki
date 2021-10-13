@@ -20,15 +20,15 @@ The PCB Antenna on the development board is Rectangular Spiral Antenna with the 
 
 ### Performance
 
-The range performance of the devolopment board tested with a smartphone (Asus Zenfone 5Z). The results might vary for different devices.
+The range performance of the development board was tested with a smartphone (Asus Zenfone 5Z). The results might vary for different devices.
 
 ***dx, dy and dz*** are displacements in the x-axis(width), y-axis(length), z-axis(height) from the center of the coil to the center of NFC antenna inside the smartphone.
 
 ***RL*** is the load resistance connected acros **Vdd** and **Gnd**.
 
-***VL and IL*** are voltage across and current through the load resistor.
+***VL and IL*** are the voltage across and current through the load resistor.
 
-***PL*** is the power deliverd to the load resitor.
+***PL*** is the power delivered to the load resistor.
 
 
 |dx in mm|dy in mm|dz in mm|RL in KΩ|VL in volts|PL in mW|IL in mA|
@@ -48,3 +48,18 @@ The range performance of the devolopment board tested with a smartphone (Asus Ze
 |0	 |0	  |27	   |3.2	    |   2.5	|1.95	 |0.78    |
 
   
+# SIC4340 Chip Details
+
+## SIC4340 Architecture
+
+![Architecture](https://user-images.githubusercontent.com/26399255/137047370-3f050515-c6ce-402e-a309-8f110795e419.png)
+
+The SIC4340 chip has 3 analog sensors connected to ADC and current biasing DAC. The biasing current is programmable and allows for biasing sensors, which enables easy measurement of parameters like resistance.
+
+## Register Map
+
+![Register Map]((https://user-images.githubusercontent.com/26399255/137048002-03f1c211-12de-46b0-bed3-40495c889466.png)
+
+The SIC4340 has various registers for configuring parameters of ADC and current DAC. The important registers and their functions are listed below.
+
+
