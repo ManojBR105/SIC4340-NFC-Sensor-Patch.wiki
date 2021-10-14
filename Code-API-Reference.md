@@ -6,8 +6,8 @@ There are two classes **SIC4340Manager** and **SIC4340Config** that are used to 
 
 This class deals with the interactions such as sending and receiving commands and data.
 
-## Class Data Members
-|Type|Name|Purpose|
+## Data Members
+|Type|Name|Description|
 |----|----|--------|
 |int|offsetError|used to store ADC offset error| 
 |double|gainError|used to store ADC gain error|
@@ -20,4 +20,17 @@ This class deals with the interactions such as sending and receiving commands an
 |Function|updateState|used to store a function to update the state of the widget that contains this class instance|
 |bool|scanned|flag used to check if a NFC tag is scanned or not for updating UI|
 |bool|configured|flag used to check if ADC configuration is sent to SIC4340|
+
+## Member Functions
+|Return Type|Name|Arguments|Desciption|
+|-----------|----|---------|----------|
+|Future<void>|scan|none|Call this function to poll a NFC tag. To communicate with an NFC tag it needs to be polled first|
+|Future<void>|getError|none|This function reads the gain and offset error of ADC from EEPROM of SIC4340 and stores it for further calculation|
+|Future<void>|readADC|none|It keeps sending read ADC command to the SIC4340 and updates the received value by calling updateGraph function until toggle is true|
+|Future<void>|setConfig|SIC4340Config config|This function takes a SIC4340Config type argument and sends the commands to SIC4340 according to the configuration|
+|void|setParameters|String time, int current|This function takes in two arguments time in string format and current in int format which are updated after sending a new configuration to SIC4340. It updates the samplingTime and sensCurrent from the received arguments.| 
+|void|show|var err|This function takes in an error or any error message as an argument and shows it to the user as a toast|
+
+
+
 
