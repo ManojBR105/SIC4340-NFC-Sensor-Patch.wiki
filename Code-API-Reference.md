@@ -54,3 +54,24 @@ There are few custom enums that are defined for the ease of selecting different 
 |MODE|DIFFERENTIAL|SINGLE|
 |DC|PULSE|CONSTANT|
 |STEP|uA_1|uA_8|
+
+## Static Data Members
+
+The ADC register addresses are stored as static constants since it remains same for all SIC4340 chips.
+
+|Register Name|Address|
+|-------------|-------|
+| ADC_DIVIDER_REG |0x04|
+| ADC_PRESCALER_REG |0x05|
+| ADC_SAMPLE_DELAY_REG |0x06|
+| ADC_NWAIT_REG |0x07|
+| ADC_BIT_CONFIG_REG |0x08|
+| ADC_MODE_CONFIG_REG |0x09|
+| ADC_BUF_CONFIG_REG |0x0A|
+| ADC_CH_CONFIG_REG |0x0B|
+| ISEN_CONFIG_REG |0x0C|
+| ISEN_VALUE_REG |0x0D|
+| VLM_VALUE_REG |0x0E|
+| VDD_CONFIG_REG |0x13|
+| SENSOR_CONFIG_REG |0x18|
+| GAP_CMPEN_REG |0x1A|
