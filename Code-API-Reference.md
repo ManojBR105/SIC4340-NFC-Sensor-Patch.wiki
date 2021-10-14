@@ -105,3 +105,11 @@ There are few data members used to store the configuration of ADC. Its types and
 |  EN |vdd | EN.ENABLE|
 |  EN |cmpenEN | EN.DISABLE|
 |  T_CMP |cmpenTime | T_CMP.ns_2360|
+
+## Member Function
+
+This Class has one member function. Its details are as follows.
+
+| Return Type | Name | Arguments | Description |
+|-------------|------|-----------|-------------|
+|List\<String\>|geConfigCommands|none|This function generates a list of NFC commands that needs to be sent to SIC4340 to set the configuration and returns it as a list of String.|
