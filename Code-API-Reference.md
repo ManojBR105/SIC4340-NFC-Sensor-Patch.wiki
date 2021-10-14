@@ -31,6 +31,26 @@ This class deals with the interactions such as sending and receiving commands an
 |void|setParameters|String time, int current|This function takes in two arguments time in string format and current in int format which are updated after sending a new configuration to SIC4340. It updates the samplingTime and sensCurrent from the received arguments.| 
 |void|show|var err|This function takes in an error or any error message as an argument and shows it to the user as a toast|
 
+# SIC4340Config
 
+This class has all the ADC configuration registers addresses and data members to store configuration settings.
 
+## enum Data Types
 
+There are few custom enums that are defined for the ease of selecting different configurations.
+
+| Name | index 0 | index 1 | index 2 | index 3 | index 4 | index 5 | index 6 | index 7 |
+|------|---------|---------|---------|---------|---------|---------|---------|---------|
+|AVG|N_SAMPLES_1|N_SAMPLES_2|N_SAMPLES_4|N_SAMPLES_8|N_SAMPLES_16|N_SAMPLES_32|N_SAMPLES_64|N_SAMPLES_128|
+|NBit|OSR_32_BIT_5|OSR_64_BIT_7|OSR_128_BIT_8|OSR_256_BIT_9|OSR_512_BIT_10|OSR_1024_BIT_10|OSR_2048_BIT_10|OSR_4096_BIT_10|
+|AutoConvPeriod|MS_50|MS_100|MS_200|MS_500|SEC_1|SEC_2|SEC_5|SEC_10|
+|T_CMP|ns_2360|ns_2655|ns_2950|ns_3245|ns_1180|ns_1475|ns_1770|ns_2065|
+|LPF|ANTI_ALIASING|KHz_1250|KHz_623|KHz_325|
+|ConvMode|SINGLE|SINGLE_|CONTINUOUS|AUTO|
+|CHANNEL|S0|S1|S2|NC|
+|SIGN|UNSIGNED|SIGNED|
+|AutoResp|INSTANT|HOLD|
+|EN|DISABLE|ENABLE|
+|MODE|DIFFERENTIAL|SINGLE|
+|DC|PULSE|CONSTANT|
+|STEP|uA_1|uA_8|
