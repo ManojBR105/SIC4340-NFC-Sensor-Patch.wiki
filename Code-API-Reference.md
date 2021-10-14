@@ -75,3 +75,33 @@ The ADC register addresses are stored as static constants since it remains same 
 | VDD_CONFIG_REG |0x13|
 | SENSOR_CONFIG_REG |0x18|
 | GAP_CMPEN_REG |0x1A|
+
+## Data Members
+
+There are few data members used to store the configuration of ADC. Its types and default values are shown in the following table. 
+
+|Type|Name|Deafault Value|
+|----|----|--------------|
+|  int |adcDivider | 143|
+|  int |adcPrescaler | 0|
+|  int |sampleDelay | 160|
+|  AVG |adcAvg | AVG.N_SAMPLES_4|
+|  SIGN |adcSign | SIGN.SIGNED|
+|  NBit |adcNBit | NBit.OSR_1024_BIT_10|
+|  AutoConvPeriod |adcAutoConvPeriod | AutoConvPeriod.MS_100|
+|  AutoResp |adcAutoResp | AutoResp.HOLD|
+|  ConvMode |adcConvMode | ConvMode.AUTO|
+|  EN |adcBuffer | EN.ENABLE|
+|  LPF |adcLPF | LPF.KHz_1250|
+|  MODE |adcMode | MODE.SINGLE|
+|  CHANNEL |adcNegChannel | CHANNEL.NC|
+|  CHANNEL |adcPosChannel | CHANNEL.S1|
+|  CHANNEL |isenChannel | CHANNEL.NC|
+|  DC |isenDC | DC.COSTANT|
+|  EN |isenVLM | EN.DISABLE|
+|  STEP |isenRNG | STEP.uA_8|
+|  int |isenValue | 0|
+|  int |vlmValue | 255|
+|  EN |vdd | EN.ENABLE|
+|  EN |cmpenEN | EN.DISABLE|
+|  T_CMP |cmpenTime | T_CMP.ns_2360|
