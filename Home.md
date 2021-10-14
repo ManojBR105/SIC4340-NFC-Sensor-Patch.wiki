@@ -1,1 +1,1 @@
-Welcome to the SIC4340-NFC-Sensor-Patch wiki!
+Welcome to the SIC4340-NFC-Sensor-Patch wiki! Find the details of the SIC4340 chip [here](https://github.com/ManojBR105/SIC4340-NFC-Sensor-Patch/wiki/SIC4340-Details) and the code for it [here](https://github.com/ManojBR105/SIC4340-NFC-Sensor-Patch/wiki/Code-API-Reference).
